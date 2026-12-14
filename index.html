@@ -1,0 +1,541 @@
+
+
+<!DOCTYPE html>
+
+<html lang="lo">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Flowers For You?</title>
+
+    <style>
+
+        * {
+
+            box-sizing: border-box;
+
+        }
+
+        body {
+
+            margin: 0;
+
+            background: #ffb6c1;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            height: 100vh;
+
+            font-family: Arial, sans-serif;
+
+            overflow: hidden;
+
+        }
+
+        .floating-sticker {
+
+            position: absolute;
+
+            font-size: 24px;
+
+            animation: floatUp 4s linear infinite;
+
+            opacity: 0.7;
+
+            z-index: 1;
+
+            pointer-events: none;
+
+        }
+
+        @keyframes floatUp {
+
+            0% {
+
+                transform: translateY(100vh) scale(0.5);
+
+                opacity: 0;
+
+            }
+
+            50% { opacity: 1; }
+
+            100% {
+
+                transform: translateY(-10vh) scale(1.2);
+
+                opacity: 0;
+
+            }
+
+        }
+
+        .music-toggle {
+
+            position: fixed;
+
+            top: 15px;
+
+            right: 15px;
+
+            z-index: 200;
+
+            background: white;
+
+            border: none;
+
+            border-radius: 50%;
+
+            width: 45px;
+
+            height: 45px;
+
+            font-size: 20px;
+
+            cursor: pointer;
+
+        }
+
+        .container {
+
+            text-align: center;
+
+            width: 100%;
+
+            height: 100%;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+
+            position: relative;
+
+            z-index: 10;
+
+            padding: 20px;
+
+        }
+
+        .gif-box img {
+
+            width: 200px;
+
+            height: 200px;
+
+            border-radius: 20px;
+
+            object-fit: cover;
+
+        }
+
+        h1 {
+
+            color: #000;
+
+            margin: 20px 0;
+
+            font-size: 28px;
+
+        }
+
+        .btn-group {
+
+            display: flex;
+
+            gap: 20px;
+
+            position: relative;
+
+            margin-top: 20px;
+
+            align-items: center;
+
+            justify-content: center;
+
+        }
+
+        button {
+
+            padding: 10px 30px;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            border: none;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            color: white;
+
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+
+            touch-action: manipulation;
+
+        }
+
+        #yesBtn {
+
+            background: #2ecc71;
+
+            z-index: 20;
+
+        }
+
+        #noBtn {
+
+            background: #e74c3c;
+
+            position: relative;
+
+            z-index: 30;
+
+        }
+
+        .hidden {
+
+            display: none !important;
+
+        }
+
+        #resultScreen {
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: center;
+
+            height: 100vh;
+
+            width: 100%;
+
+            background: #ffe6ea;
+
+            position: absolute;
+
+            inset: 0;
+
+            z-index: 100;
+
+            padding: 20px;
+
+        }
+
+        #resultScreen img {
+
+            width: 220px;
+
+            max-width: 80%;
+
+            border-radius: 15px;
+
+            margin-bottom: 20px;
+
+        }
+
+        .message-box {
+
+            background: white;
+
+            padding: 20px 25px;
+
+            border-radius: 20px;
+
+            max-width: 320px;
+
+            text-align: center;
+
+            border: 2px solid #ffb6c1;
+
+            animation: popIn 0.5s ease;
+
+        }
+
+        .message-box h2 {
+
+            color: #ff477e;
+
+            margin-top: 0;
+
+            font-size: 22px;
+
+        }
+
+        .message-box p {
+
+            color: #4a4a4a;
+
+            font-size: 16px;
+
+            line-height: 1.5;
+
+        }
+
+        @keyframes popIn {
+
+            from {
+
+                transform: scale(0.8);
+
+                opacity: 0;
+
+            }
+
+            to {
+
+                transform: scale(1);
+
+                opacity: 1;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- เพลง -->
+
+    <audio id="bgMusic" src="music.mp3" loop></audio>
+
+    <!-- ปุ่มเพลง -->
+
+    <button class="music-toggle" id="musicBtn"
+
+        onclick="toggleMusic()">🔇</button>
+
+    <!-- หัวใจลอย -->
+
+    <div class="floating-sticker" style="left:10%">💖</div>
+
+    <div class="floating-sticker" style="left:30%; animation-delay:2s">🌸</div>
+
+    <div class="floating-sticker" style="left:70%; animation-delay:1s">✨</div>
+
+    <div class="floating-sticker" style="left:85%; animation-delay:3s">💐</div>
+
+    <!-- หน้าหลัก -->
+
+    <div class="container" id="mainScreen">
+
+        <div class="gif-box">
+
+            <img id="mainImage"
+
+                src="https://i.imgur.com/oeyXJcX.gif"
+
+                alt="Cute Sticker">
+
+        </div>
+
+        <h1 id="questionText">ເອົາດອກໄມ້ບໍ?</h1>
+
+        <div class="btn-group">
+
+            <button id="yesBtn" onclick="sayYes()">
+
+                ເອົາ
+
+            </button>
+
+            <button id="noBtn"
+
+                onpointerenter="moveButton()"
+
+                onclick="moveButton()">
+
+                ບໍ່
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- หน้าผลลัพธ์ -->
+
+    <div id="resultScreen" class="hidden">
+
+        <img
+
+            src="https://media.tenor.com/LF3tjgQwQPEAAAAi/kiss.gif"
+
+            alt="Cute GIF">
+
+        <div class="message-box">
+
+            <h2>ຂອບໃຈທີ່ຍອມຮັບດອກໄມ້ນະ! 💖</h2>
+
+            <p>
+
+                ຂໍໃຫ້ມີຄວາມສຸກຫຼາຍໆໃນມື້ນີ້ນະ
+
+                ເປັນຮອຍຍິ້ມຂອງກັນແລະກັນ
+
+                ແບບນີ້ໄປດົນໆເດີ້~ 🥰✨
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const noBtn = document.getElementById("noBtn");
+
+        const yesBtn = document.getElementById("yesBtn");
+
+        const mainScreen = document.getElementById("mainScreen");
+
+        const resultScreen = document.getElementById("resultScreen");
+
+        const bgMusic = document.getElementById("bgMusic");
+
+        const musicBtn = document.getElementById("musicBtn");
+
+        let isPlaying = false;
+
+        let clickCount = 0;
+
+        // เปิดและปิดเพลง
+
+        async function toggleMusic() {
+
+            if (isPlaying) {
+
+                bgMusic.pause();
+
+                isPlaying = false;
+
+                musicBtn.innerText = "🔇";
+
+            } else {
+
+                try {
+
+                    await bgMusic.play();
+
+                    isPlaying = true;
+
+                    musicBtn.innerText = "🔊";
+
+                } catch (error) {
+
+                    alert("ไม่สามารถเล่นเพลงได้ กรุณาตรวจสอบไฟล์ music.mp3");
+
+                }
+
+            }
+
+        }
+
+        // ข้อความเมื่อกดไม่เอา
+
+        const noMessages = [
+
+            "ບໍ່",
+
+            "ແນ່ໃຈນະ?",
+
+            "ຄິດດີໆ!",
+
+            "ຮື~~!",
+
+            "ເອົາເຖີະນະະ 🥺",
+
+            "ຈະເອົາດີໆຫຼືຈະເອົາດ້ວຍນ້ຳຕາ"
+
+        ];
+
+        // ทำให้ปุ่มไม่เอาเคลื่อนที่
+
+        function moveButton() {
+
+            clickCount++;
+
+            if (clickCount >= noMessages.length) {
+
+                noBtn.style.display = "none";
+
+                return;
+
+            }
+
+            noBtn.innerText = noMessages[clickCount];
+
+            let currentSize = 18 + clickCount * 3;
+
+            yesBtn.style.fontSize = currentSize + "px";
+
+            yesBtn.style.padding =
+
+                (10 + clickCount) + "px " +
+
+                (30 + clickCount * 5) + "px";
+
+            const padding = 20;
+
+            const maxX = Math.max(
+
+                padding,
+
+                window.innerWidth - noBtn.offsetWidth - padding
+
+            );
+
+            const maxY = Math.max(
+
+                padding,
+
+                window.innerHeight - noBtn.offsetHeight - padding
+
+            );
+
+            const x = padding + Math.random() * (maxX - padding);
+
+            const y = padding + Math.random() * (maxY - padding);
+
+            noBtn.style.position = "fixed";
+
+            noBtn.style.left = x + "px";
+
+            noBtn.style.top = y + "px";
+
+        }
+
+        // เมื่อกดเอา
+
+        function sayYes() {
+
+            mainScreen.classList.add("hidden");
+
+            resultScreen.classList.remove("hidden");
+
+        }
+
+    </script>
+
+</body>
+
+</html>
